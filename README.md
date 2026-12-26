@@ -9,7 +9,22 @@ Documenting my journey building a GPT model from scratch, guided by:
 
 ## Journey Log
 
-### Day 1 — December 26, 2026
+### Day 1: Reading and Exploring Data — December 26, 2026
 
-- Initialized the project repository and journey log.
-- *(More Day 1 notes to be added.)*
+**Overview & Objective**
+- **GPT (Generative Pre-trained Transformer)** is a language model designed to complete sequences by predicting output tokens from a given input sequence.
+- Its underlying neural network architecture—the **Transformer**—originates from *Attention Is All You Need* (2017) and serves as the core architecture behind systems like ChatGPT.
+- Rather than replicating a production-scale assistant, the goal of this project is to build and train a **character-level Transformer** language model on the **Tiny Shakespeare** dataset (`input.txt`, a concatenation of Shakespeare's works).
+
+**Work Completed**
+1. **Environment Setup:** Configured Google Colab and linked it to this GitHub repository.
+2. **Dataset Acquisition:** Downloaded and added the Tiny Shakespeare corpus (`input.txt`) to the repository.
+3. **Vocabulary Extraction:** Extracted all unique characters appearing in the dataset in sorted order:
+   ```python
+   chars = sorted(list(set(text)))
+   vocab_size = len(chars)
+   ```
+   - `set()` — removes duplicates and returns the unique characters as an unordered set (`{...}`).
+   - `list()` — converts the set into a list.
+   - `sorted()` — returns the elements sorted in ascending order (alphabetical / Unicode code point order).
+4. **Vocabulary Size:** Computed `vocab_size` by taking the length of `chars`.
